@@ -219,8 +219,32 @@ export default function BlogTemplate({ articleData }: BlogTemplateProps) {
           <div className="prose prose-lg max-w-none">
             {sections.map((section, index) => renderSection(section, index))}
 
+            {/* Detour Brief CTA */}
+            <div className="bg-indigo-700 rounded-2xl p-6 md:p-8 mt-8 not-prose">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">Done-for-you trip planning</p>
+                <h3 className="text-xl font-bold text-white mb-2">
+                  Skip the planning spiral — get your trip brief in 24h
+                </h3>
+                <p className="text-indigo-200 text-sm mb-4">
+                  A complete, personalised travel plan delivered to your inbox: itinerary, accommodation, restaurants, budget breakdown, and all the logistics. Built around you, not a generic tourist.
+                </p>
+                <Link
+                  href="https://guide.trydetour.com/form"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white text-indigo-700 font-semibold px-5 py-2.5 rounded-full text-sm hover:bg-indigo-50 transition-colors duration-150"
+                >
+                  Plan my trip
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+
             {/* Call to Action */}
-            <div className={`${cta.backgroundColor || 'bg-gradient-to-r from-green-50 to-indigo-50'} rounded-2xl p-6 md:p-8 mt-8`}>
+            <div className={`${cta.backgroundColor || 'bg-gradient-to-r from-green-50 to-indigo-50'} rounded-2xl p-6 md:p-8 mt-6`}>
               <h3 className="text-xl font-bold text-gray-900 mb-3">
                 {cta.title}
               </h3>

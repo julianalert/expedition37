@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import PostItem from '@/app/(default)/post-item'
+import DetourBriefSection from '@/components/detour-brief-section'
 import { useFilters } from '@/contexts/FilterContext'
 
 interface FilteredInitialCountriesProps {
@@ -107,9 +108,23 @@ export default function FilteredInitialCountries({ initialCountries }: FilteredI
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="countries-grid">
-      {countriesToShow.map((country: Country) => (
-        <PostItem key={`initial-${country.id}`} {...country} />
-      ))}
+      {countriesToShow.map((country: Country, index: number) => {
+        const items = []
+
+        items.push(
+          <PostItem key={`initial-${country.id}`} {...country} />
+        )
+
+        if (index === 2) {
+          items.push(
+            <div key="detour-brief-promo" className="col-span-1 md:col-span-2 lg:col-span-3">
+              <DetourBriefSection className="w-full" />
+            </div>
+          )
+        }
+
+        return items
+      }).flat()}
     </div>
   )
 }

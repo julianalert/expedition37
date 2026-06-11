@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import CityItem from '@/app/(default)/city-item'
 import Newsletter from '@/components/newsletter'
 import Testimonials from '@/components/testimonials'
+import DetourBriefSection from '@/components/detour-brief-section'
 import { useFilters } from '@/contexts/FilterContext'
 
 interface PostsListProps {
@@ -130,6 +131,15 @@ export default function PostsList({ cities, countryName }: PostsListProps) {
             <CityItem key={city.id} countryNameProp={countryName} {...city} />
           );
           
+          // Add promo after the 3rd city (index 2)
+          if (index === 2) {
+            items.push(
+              <div key="detour-brief-promo" className="md:col-span-2 lg:col-span-3">
+                <DetourBriefSection className="w-full" />
+              </div>
+            )
+          }
+
           // Add testimonials after the 6th city (index 5)
           if (index === 17 && filteredCities.length > 18) {
             items.push(

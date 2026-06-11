@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import HeaderLogo from '@/components/ui/header-logo'
 import Footer from '@/components/ui/footer'
+import DetourBriefSection from '@/components/detour-brief-section'
 import { FilterProvider } from '@/contexts/FilterContext'
 import CountryHeader from './country-header'
 import CountryTabs from './country-tabs'
@@ -161,6 +162,9 @@ export default function CountryLayoutClient({ children, countryName }: CountryLa
         {/* Tab content */}
         {children}
       </FilterProvider>
+      <div className="bg-slate-50 border-t border-gray-100">
+        <DetourBriefSection className="max-w-8xl mx-auto px-4 sm:px-6 py-8 md:py-12" />
+      </div>
       <Footer />
     </>
   )

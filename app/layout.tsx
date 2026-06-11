@@ -1,6 +1,8 @@
 import './css/style.css'
 import Script from 'next/script'
 import { OrganizationStructuredData } from '@/components/structured-data'
+import AnnouncementBar from '@/components/announcement-bar'
+import ExitPopup from '@/components/exit-popup'
 
 import { Inter, Nothing_You_Could_Do } from 'next/font/google'
 
@@ -50,9 +52,11 @@ export default function RootLayout({
         {/* Organization Structured Data */}
         <OrganizationStructuredData />
         
+        <AnnouncementBar />
         <div className="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
           {children}
         </div>
+        <ExitPopup />
         
         {/* Beam Analytics - Secured with SRI */}
         <Script
